@@ -13,7 +13,7 @@ const unknownEndpoint = (request, response) => {
 }
 
 const tokenExtractor = (request, response, next) => {
-  // Read bearer token once and attach it to request for protected routes.
+  // Parse Authorization header once and expose token to all downstream handlers.
   const authorization = request.get('authorization')
   if (authorization && authorization.startsWith('Bearer ')) {
     request.token = authorization.replace('Bearer ', '')
@@ -31,7 +31,7 @@ const errorHandler = (error, request, response, next) => {
   } else if (error.name === 'ValidationError') {
     return response.status(400).json({ error: error.message })
   } else if (error.name === 'JsonWebTokenError') {
-    // Normalize JWT verification failures into a clear auth error response.
+    // Use one consistent auth error for missing, malformed, or expired tokens.
     return response.status(401).json({ error: 'token missing or invalid' })
   } else if (error.name === 'MongoServerError' && error.code === 11000) {
     return response.status(400).json({ error: 'expected `username` to be unique' })
