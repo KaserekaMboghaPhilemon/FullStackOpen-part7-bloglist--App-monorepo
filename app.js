@@ -34,6 +34,7 @@ app.use(express.static('dist'))
 // Parse incoming request bodies before route handlers run.
 app.use(express.json())
 app.use(middleware.requestLogger)
+// Extract token early so all downstream routes can read request.token.
 app.use(middleware.tokenExtractor)
 
 // Register the blogs API router

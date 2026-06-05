@@ -22,10 +22,12 @@ blogsRouter.get('/', async (request, response, next) => {
 // POST endpoint to add a new blog
 blogsRouter.post('/', async (request, response, next) => {
   try {
+    // Blog creation is protected: request must carry a bearer token.
     if (!request.token) {
       return response.status(401).json({ error: 'token missing or invalid' })
     }
 
+    // Verify token signature and extract user id from payload.
     const decodedToken = jwt.verify(request.token, config.SECRET)
     if (!decodedToken.id) {
       return response.status(401).json({ error: 'token missing or invalid' })

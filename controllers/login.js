@@ -8,6 +8,7 @@ loginRouter.post('/', async (request, response, next) => {
   try {
     const { username, password } = request.body
 
+    // Resolve user by username and verify plaintext password against stored hash.
     const user = await User.findOne({ username })
     const passwordCorrect = user === null
       ? false
@@ -22,6 +23,7 @@ loginRouter.post('/', async (request, response, next) => {
       id: user._id,
     }
 
+    // JWT payload contains minimal identity needed for protected operations.
     const token = jwt.sign(userForToken, config.SECRET)
 
     response
