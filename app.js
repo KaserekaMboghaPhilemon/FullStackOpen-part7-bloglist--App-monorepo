@@ -15,7 +15,8 @@ const app = express()
 
 
 // Connect to MongoDB using URI from config
-logger.info('connecting to', config.MONGODB_URI)
+// Avoid logging the full connection string (may contain credentials).
+logger.info('connecting to MongoDB')
 
 
 mongoose
