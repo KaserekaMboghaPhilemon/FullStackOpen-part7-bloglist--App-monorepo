@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 import styled from "styled-components";
 import Blog from "./components/Blog";
+import ErrorBoundary from "./components/ErrorBoundary";
 import blogService from "./services/blogs";
 import loginService from "./services/login";
 import Notification from "./components/Notification";
@@ -428,121 +429,123 @@ const App = () => {
 
       <Notification message={notification} type={notificationType} />
 
-      <Routes>
-        {/* 2. ROOT PATH: Just shows the bulleted list */}
-        <Route
-          path="/"
-          element={
-            <div>
-              <Heading>Blogs</Heading>
-              <BlogList>
-                {blogs.map((blog) => (
-                  <li key={blog.id}>
-                    {/* Link wraps the entire title and author string */}
-                    <Link to={`/blogs/${blog.id}`}>
-                      {blog.title} {blog.author}
-                    </Link>
-                  </li>
-                ))}
-              </BlogList>
-            </div>
-          }
-        />
-
-        {/* 2b. CREATE BLOG PATH: Only accessible to logged-in users */}
-        <Route
-          path="/create"
-          element={
-            user ? (
+         <ErrorBoundary>
+        <Routes>
+          {/* 2. ROOT PATH: Just shows the bulleted list */}
+          <Route
+            path="/"
+            element={
               <div>
-                <Heading>Create a new blog</Heading>
-                <BlogForm createBlog={addBlog} />
+                <Heading>Blogs</Heading>
+                <BlogList>
+                  {blogs.map((blog) => (
+                    <li key={blog.id}>
+                      {/* Link wraps the entire title and author string */}
+                      <Link to={`/blogs/${blog.id}`}>
+                        {blog.title} {blog.author}
+                      </Link>
+                    </li>
+                  ))}
+                </BlogList>
               </div>
-            ) : (
-              <Navigate replace to="/login" />
-            )
-          }
-        />
+            }
+          />
 
-        {/* 3. SINGLE BLOG VIEW PATH */}
-        <Route
-          path="/blogs/:id"
-          element={
-            matchedBlog ? (
-              <BlogCard>
-                <BlogTitle>{matchedBlog.title}</BlogTitle>
-                <BlogAuthorLine>by {matchedBlog.author}</BlogAuthorLine>
-                <BlogUrlLink
-                  href={matchedBlog.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {matchedBlog.url}
-                </BlogUrlLink>
-                <AddedByLine>
-                  Added by{" "}
-                  {matchedBlog.user?.name || matchedBlog.user?.username}
-                </AddedByLine>
+          {/* 2b. CREATE BLOG PATH: Only accessible to logged-in users */}
+          <Route
+            path="/create"
+            element={
+              user ? (
+                <div>
+                  <Heading>Create a new blog</Heading>
+                  <BlogForm createBlog={addBlog} />
+                </div>
+              ) : (
+                <Navigate replace to="/login" />
+              )
+            }
+          />
 
-                <ActionRow>
-                  <LikesText>likes {matchedBlog.likes}</LikesText>
-                  {user && (
-                    <LikeButton
-                      type="button"
-                      onClick={() => handleLike(matchedBlog)}
-                    >
-                      like
-                    </LikeButton>
-                  )}
-                  {isCreator && (
-                    <RemoveButton
-                      type="button"
-                      onClick={() => handleRemove(matchedBlog)}
-                    >
-                      remove
-                    </RemoveButton>
-                  )}
-                </ActionRow>
-              </BlogCard>
-            ) : (
-              <p>Blog not found</p>
-            )
-          }
-        />
+          {/* 3. SINGLE BLOG VIEW PATH */}
+          <Route
+            path="/blogs/:id"
+            element={
+              matchedBlog ? (
+                <BlogCard>
+                  <BlogTitle>{matchedBlog.title}</BlogTitle>
+                  <BlogAuthorLine>by {matchedBlog.author}</BlogAuthorLine>
+                  <BlogUrlLink
+                    href={matchedBlog.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {matchedBlog.url}
+                  </BlogUrlLink>
+                  <AddedByLine>
+                    Added by{" "}
+                    {matchedBlog.user?.name || matchedBlog.user?.username}
+                  </AddedByLine>
 
-        {/* 4. LOGIN PATH */}
-        <Route
-          path="/login"
-          element={
-            <FormContainer>
-              <Heading>Log in to application</Heading>
-              <form onSubmit={handleLogin}>
-                <FormGroup>
-                  <Label>username</Label>
-                  <Input
-                    type="text"
-                    value={username}
-                    name="Username"
-                    onChange={({ target }) => setUsername(target.value)}
-                    placeholder="Enter your username"
-                  />
-                </FormGroup>
-                <FormGroup>
-                  <Label>password</Label>
-                  <Input
-                    type="password"
-                    value={password}
-                    name="Password"
-                    onChange={({ target }) => setPassword(target.value)}
-                    placeholder="Enter your password"
-                  />
-                </FormGroup>
-                <Button type="submit">login</Button>
-              </form>
-            </FormContainer>
-          }
-        />
-      </Routes>
+                  <ActionRow>
+                    <LikesText>likes {matchedBlog.likes}</LikesText>
+                    {user && (
+                      <LikeButton
+                        type="button"
+                        onClick={() => handleLike(matchedBlog)}
+                      >
+                        like
+                      </LikeButton>
+                    )}
+                    {isCreator && (
+                      <RemoveButton
+                        type="button"
+                        onClick={() => handleRemove(matchedBlog)}
+                      >
+                        remove
+                      </RemoveButton>
+                    )}
+                  </ActionRow>
+                </BlogCard>
+              ) : (
+                <p>Blog not found</p>
+              )
+            }
+          />
+
+          {/* 4. LOGIN PATH */}
+          <Route
+            path="/login"
+            element={
+              <FormContainer>
+                <Heading>Log in to application</Heading>
+                <form onSubmit={handleLogin}>
+                  <FormGroup>
+                    <Label>username</Label>
+                    <Input
+                      type="text"
+                      value={username}
+                      name="Username"
+                      onChange={({ target }) => setUsername(target.value)}
+                      placeholder="Enter your username"
+                    />
+                  </FormGroup>
+                  <FormGroup>
+                    <Label>password</Label>
+                    <Input
+                      type="password"
+                      value={password}
+                      name="Password"
+                      onChange={({ target }) => setPassword(target.value)}
+                      placeholder="Enter your password"
+                    />
+                  </FormGroup>
+                  <Button type="submit">login</Button>
+                </form>
+              </FormContainer>
+            }
+          />
+        </Routes>
+      </ErrorBoundary>
     </Container>
   );
 };
