@@ -1,5 +1,5 @@
-import { useState } from "react";
-import styled from "styled-components";
+import { useState } from 'react';
+import styled from 'styled-components';
 
 const FormContainer = styled.div`
   background: white;
@@ -69,17 +69,17 @@ const Button = styled.button`
 `;
 
 const BlogForm = ({ createBlog }) => {
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
-  const [url, setUrl] = useState("");
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [url, setUrl] = useState('');
 
   const addBlog = async (event) => {
     event.preventDefault();
     try {
       await createBlog({ title, author, url });
-      setTitle("");
-      setAuthor("");
-      setUrl("");
+      setTitle('');
+      setAuthor('');
+      setUrl('');
     } catch (error) {
       // Error handling is performed in the parent component.
     }

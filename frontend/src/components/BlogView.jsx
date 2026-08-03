@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 const BlogContainer = styled.div`
   width: 100%;
@@ -115,7 +115,7 @@ const ActionButton = styled.button`
   text-transform: uppercase;
 
   ${(props) =>
-    props.$variant === "danger"
+    props.$variant === 'danger'
       ? `
     background: #fef2f2;
     border-color: #fca5a5;
@@ -146,10 +146,10 @@ function BlogView({ blog, user, onLike, onDelete }) {
   const isCreator =
     user &&
     ((blog.user &&
-      typeof blog.user === "object" &&
+      typeof blog.user === 'object' &&
       blog.user.username === user.username) ||
-      (typeof blog.user === "string" && blog.user === user.id) ||
-      (typeof blog.user === "string" && blog.user === user.username));
+      (typeof blog.user === 'string' && blog.user === user.id) ||
+      (typeof blog.user === 'string' && blog.user === user.username));
 
   return (
     <BlogContainer>

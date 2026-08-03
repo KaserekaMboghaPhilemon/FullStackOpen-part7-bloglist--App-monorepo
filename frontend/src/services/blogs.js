@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios from 'axios';
 
-const baseUrl = "/api/blogs";
+const baseUrl = '/api/blogs';
 
 let token = null;
 
@@ -17,7 +17,6 @@ const getAll = async () => {
 
 // Adds the new create function with custom authorization headers
 const create = async (newObject) => {
-
   const config = {
     headers: { Authorization: token },
   };

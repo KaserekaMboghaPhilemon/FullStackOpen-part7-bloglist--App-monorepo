@@ -1,8 +1,8 @@
-import { Routes, Route } from "react-router-dom";
-import NavBar from "./components/NavBar";
-import ErrorBoundary from "./components/ErrorBoundary";
-import NotFound from "./components/NotFound";
-import BlogView from "./components/BlogView";
+import { Routes, Route } from 'react-router-dom';
+import NavBar from './components/NavBar';
+import ErrorBoundary from './components/ErrorBoundary';
+import NotFound from './components/NotFound';
+import BlogView from './components/BlogView';
 // ... existing imports
 
 const Home = () => (
@@ -31,7 +31,7 @@ const App = () => {
     <div>
       <NavBar />
 
-      <main style={{ padding: "20px" }}>
+      <main style={{ padding: '20px' }}>
         <ErrorBoundary>
           <Routes>
             <Route path="/" element={<Home />} />

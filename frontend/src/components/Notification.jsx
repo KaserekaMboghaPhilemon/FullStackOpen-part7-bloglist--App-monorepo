@@ -1,5 +1,5 @@
-import React from "react";
-import styled from "styled-components";
+import React from 'react';
+import styled from 'styled-components';
 
 const NotificationContainer = styled.div`
   padding: 16px 20px;
@@ -24,7 +24,7 @@ const NotificationContainer = styled.div`
   }
 
   ${(props) =>
-    props.type === "error"
+    props.type === 'error'
       ? `
     background: #fef2f2;
     border-color: #dc2626;
@@ -37,7 +37,7 @@ const NotificationContainer = styled.div`
   `}
 `;
 
-const Notification = ({ message, type = "success" }) => {
+const Notification = ({ message, type = 'success' }) => {
   if (!message) {
     return null;
   }

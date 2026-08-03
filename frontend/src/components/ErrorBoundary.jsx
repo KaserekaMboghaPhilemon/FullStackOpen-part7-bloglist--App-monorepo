@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -11,7 +11,7 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error("Uncaught error in ErrorBoundary:", error, errorInfo);
+    console.error('Uncaught error in ErrorBoundary:', error, errorInfo);
   }
 
   render() {
@@ -19,17 +19,17 @@ class ErrorBoundary extends React.Component {
       return (
         <div
           style={{
-            padding: "20px",
-            border: "1px solid red",
-            marginTop: "20px",
-            borderRadius: "5px",
+            padding: '20px',
+            border: '1px solid red',
+            marginTop: '20px',
+            borderRadius: '5px',
           }}
         >
           <h2>Something went wrong.</h2>
-          <p style={{ color: "red" }}>
+          <p style={{ color: 'red' }}>
             {this.state.error
               ? this.state.error.toString()
-              : "A rendering error occurred in the application."}
+              : 'A rendering error occurred in the application.'}
           </p>
         </div>
       );
