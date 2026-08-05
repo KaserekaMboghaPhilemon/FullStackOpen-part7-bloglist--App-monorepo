@@ -14,6 +14,7 @@ import UserView from './components/UserView';
 import blogService from './services/blogs';
 import loginService from './services/login';
 import useNotificationStore from './stores/notificationStore';
+import useBlogStore from './stores/blogStore.js';
 
 const BlogDetail = ({ blogs, user, handleLike, handleDelete }) => {
   const { id } = useParams();
@@ -28,7 +29,7 @@ const BlogDetail = ({ blogs, user, handleLike, handleDelete }) => {
   );
 };
 
-const Home = ({ user, blogs, handleLogout, createBlog }) => {
+const Home = ({ user, blogs, handleLogout }) => {
   if (!user) {
     return null;
   }
@@ -43,7 +44,7 @@ const Home = ({ user, blogs, handleLogout, createBlog }) => {
       </div>
 
       <Togglable buttonLabel="create new blog">
-        <BlogForm createBlog={createBlog} />
+        <BlogForm />
       </Togglable>
 
       <BlogList blogs={blogs} />
@@ -52,13 +53,17 @@ const Home = ({ user, blogs, handleLogout, createBlog }) => {
 };
 
 const App = () => {
-  const [blogs, setBlogs] = useState([]);
   const [user, setUser] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const setNotification = useNotificationStore(
     (state) => state.setNotification
   );
+  const blogs = useBlogStore((state) => state.blogs);
+  const initializeBlogs = useBlogStore((state) => state.initializeBlogs);
+  const addBlog = useBlogStore((state) => state.addBlog);
+  const updateBlog = useBlogStore((state) => state.updateBlog);
+  const removeBlog = useBlogStore((state) => state.removeBlog);
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser');
@@ -76,15 +81,14 @@ const App = () => {
 
     const fetchBlogs = async () => {
       try {
-        const blogs = await blogService.getAll();
-        setBlogs(blogs.sort((a, b) => b.likes - a.likes));
+        await initializeBlogs();
       } catch (error) {
         setNotification('Failed to fetch blogs', 'error', 5);
       }
     };
 
     fetchBlogs();
-  }, [user, setNotification]);
+  }, [user, setNotification, initializeBlogs]);
 
   const handleLogin = async (event) => {
     event.preventDefault();
@@ -109,24 +113,16 @@ const App = () => {
   };
 
   const handleCreateBlog = async (blogObject) => {
-    const createdBlog = await blogService.create(blogObject);
-    setBlogs((prevBlogs) =>
-      [...prevBlogs, createdBlog].sort((a, b) => b.likes - a.likes)
-    );
+    const createdBlog = await addBlog(blogObject);
     return createdBlog;
   };
 
   const handleLike = async (blog) => {
     try {
-      const updatedBlog = await blogService.update(blog.id, {
+      const updatedBlog = await updateBlog(blog.id, {
         ...blog,
         likes: blog.likes + 1,
       });
-      setBlogs((prevBlogs) =>
-        prevBlogs
-          .map((b) => (b.id === updatedBlog.id ? updatedBlog : b))
-          .sort((a, b) => b.likes - a.likes)
-      );
       setNotification(`You liked '${updatedBlog.title}'`, 'success', 5);
     } catch (error) {
       setNotification('Failed to like the blog', 'error', 5);
@@ -135,8 +131,7 @@ const App = () => {
 
   const handleDelete = async (blog) => {
     try {
-      await blogService.remove(blog.id);
-      setBlogs((prevBlogs) => prevBlogs.filter((b) => b.id !== blog.id));
+      await removeBlog(blog.id);
       setNotification(`Deleted '${blog.title}'`, 'success', 5);
     } catch (error) {
       setNotification('Failed to delete the blog', 'error', 5);
@@ -155,14 +150,7 @@ const App = () => {
               path="/"
               element={
                 user ? (
-                  <Home
-                    user={user}
-                    blogs={blogs}
-                    handleLogout={handleLogout}
-                    createBlog={handleCreateBlog}
-                    handleLike={handleLike}
-                    handleDelete={handleDelete}
-                  />
+                  <Home user={user} blogs={blogs} handleLogout={handleLogout} />
                 ) : (
                   <LoginForm
                     username={username}

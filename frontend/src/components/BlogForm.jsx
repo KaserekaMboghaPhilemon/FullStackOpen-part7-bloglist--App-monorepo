@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import styled from 'styled-components';
 import useNotificationStore from '../stores/notificationStore';
+import useBlogStore from '../stores/blogStore.js';
 
 const FormContainer = styled.div`
   background: white;
@@ -69,10 +70,11 @@ const Button = styled.button`
   }
 `;
 
-const BlogForm = ({ createBlog }) => {
+const BlogForm = () => {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [url, setUrl] = useState('');
+  const createBlog = useBlogStore((state) => state.createBlog);
   const setNotification = useNotificationStore(
     (state) => state.setNotification
   );
