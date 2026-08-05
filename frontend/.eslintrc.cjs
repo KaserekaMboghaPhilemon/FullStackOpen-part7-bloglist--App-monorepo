@@ -1,22 +1,18 @@
-module.exports = {
-  root: true,
-  env: {
-    browser: true,
-    es2024: true,
-    node: true,
-  },
-  extends: ['eslint:recommended', 'prettier'],
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+module.exports = [
+  {
+    files: ['src/**/*.{js,jsx}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      globals: {
+        JSX: 'readonly',
+      },
     },
+    rules: {},
   },
-  settings: {
-    react: {
-      version: 'detect',
-    },
-  },
-  rules: {},
-};
+];

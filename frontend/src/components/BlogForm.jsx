@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styled from 'styled-components';
+import useNotificationStore from '../stores/notificationStore';
 
 const FormContainer = styled.div`
   background: white;
@@ -72,6 +73,9 @@ const BlogForm = ({ createBlog }) => {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [url, setUrl] = useState('');
+  const setNotification = useNotificationStore(
+    (state) => state.setNotification
+  );
 
   const addBlog = async (event) => {
     event.preventDefault();
@@ -80,8 +84,9 @@ const BlogForm = ({ createBlog }) => {
       setTitle('');
       setAuthor('');
       setUrl('');
+      setNotification(`a new blog '${title}' by ${author} added`, 'success', 5);
     } catch (error) {
-      // Error handling is performed in the parent component.
+      setNotification('failed to create blog', 'error', 5);
     }
   };
 

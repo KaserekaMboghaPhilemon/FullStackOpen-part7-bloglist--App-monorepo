@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import useNotificationStore from '../stores/notificationStore';
 
 const NotificationContainer = styled.div`
   padding: 16px 20px;
@@ -37,12 +38,18 @@ const NotificationContainer = styled.div`
   `}
 `;
 
-const Notification = ({ message, type = 'success' }) => {
-  if (!message) {
+const Notification = () => {
+  const notification = useNotificationStore((state) => state.notification);
+
+  if (!notification) {
     return null;
   }
 
-  return <NotificationContainer type={type}>{message}</NotificationContainer>;
+  return (
+    <NotificationContainer type={notification.type}>
+      {notification.message}
+    </NotificationContainer>
+  );
 };
 
 export default Notification;
