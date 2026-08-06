@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -11,6 +11,7 @@ import BlogList from './components/BlogList';
 import LoginForm from './components/LoginForm';
 import UserList from './components/UserList';
 import UserView from './components/UserView';
+import usersService from './services/users';
 import useNotificationStore from './stores/notificationStore';
 import useBlogStore from './stores/blogStore.js';
 import useUserStore from './stores/userStore';
@@ -64,6 +65,21 @@ const App = () => {
   const login = useUserStore((state) => state.login);
   const logout = useUserStore((state) => state.logout);
   const initializeUser = useUserStore((state) => state.initializeUser);
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const users = await usersService.getAll();
+        setUsers(users);
+      } catch (error) {
+        console.error('Failed to fetch users:', error);
+        setNotification('Failed to fetch users', 'error', 5);
+      }
+    };
+
+    fetchUsers();
+  }, [setNotification]);
 
   useEffect(() => {
     initializeUser();
@@ -159,8 +175,8 @@ const App = () => {
                 />
               }
             />
-            <Route path="/users" element={<UserList />} />
-            <Route path="/users/:id" element={<UserView />} />
+            <Route path="/users" element={<UserList users={users} />} />
+            <Route path="/users/:id" element={<UserView users={users} />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </ErrorBoundary>

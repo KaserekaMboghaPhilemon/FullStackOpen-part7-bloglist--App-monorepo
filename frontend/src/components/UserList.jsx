@@ -25,9 +25,9 @@ const UserList = () => {
   }
 
   return (
-    <div className="users-view">
+    <div className="user-list-container">
       <h2>Users</h2>
-      <table className="users-table">
+      <table>
         <thead>
           <tr>
             <th>Name</th>
