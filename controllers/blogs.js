@@ -18,4 +18,42 @@ blogsRouter.post("/", async (req, res, next) => {
   }
 });
 
+blogsRouter.put("/:id", async (req, res, next) => {
+  try {
+    const updatedFields = {
+      likes: req.body.likes,
+      title: req.body.title,
+      author: req.body.author,
+      url: req.body.url,
+    };
+
+    const updatedBlog = await Blog.findByIdAndUpdate(
+      req.params.id,
+      updatedFields,
+      {
+        new: true,
+        runValidators: true,
+        context: "query",
+      },
+    ).populate("user", { username: 1, name: 1 });
+
+    if (updatedBlog) {
+      res.json(updatedBlog);
+    } else {
+      res.status(404).end();
+    }
+  } catch (error) {
+    next(error);
+  }
+});
+
+blogsRouter.delete("/:id", async (req, res, next) => {
+  try {
+    await Blog.findByIdAndRemove(req.params.id);
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = blogsRouter;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route, useParams } from 'react-router-dom';
+import { Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ErrorBoundary from './components/ErrorBoundary';
 import NotFound from './components/NotFound';
@@ -59,9 +59,9 @@ const App = () => {
   const setNotification = useNotificationStore(
     (state) => state.setNotification
   );
+  const navigate = useNavigate();
   const blogs = useBlogStore((state) => state.blogs);
   const initializeBlogs = useBlogStore((state) => state.initializeBlogs);
-  const addBlog = useBlogStore((state) => state.addBlog);
   const updateBlog = useBlogStore((state) => state.updateBlog);
   const removeBlog = useBlogStore((state) => state.removeBlog);
 
@@ -112,11 +112,6 @@ const App = () => {
     blogService.setToken(null);
   };
 
-  const handleCreateBlog = async (blogObject) => {
-    const createdBlog = await addBlog(blogObject);
-    return createdBlog;
-  };
-
   const handleLike = async (blog) => {
     try {
       const updatedBlog = await updateBlog(blog.id, {
@@ -130,9 +125,18 @@ const App = () => {
   };
 
   const handleDelete = async (blog) => {
+    const confirmed = window.confirm(
+      `Remove blog '${blog.title}' by ${blog.author}?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
     try {
       await removeBlog(blog.id);
       setNotification(`Deleted '${blog.title}'`, 'success', 5);
+      navigate('/');
     } catch (error) {
       setNotification('Failed to delete the blog', 'error', 5);
     }

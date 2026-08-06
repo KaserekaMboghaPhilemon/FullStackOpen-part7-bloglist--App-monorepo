@@ -18,6 +18,19 @@ const useBlogStore = create((set) => ({
     }));
     return newBlog;
   },
+  updateBlog: async (id, updatedBlog) => {
+    const returnedBlog = await blogService.update(id, updatedBlog);
+    set((state) => ({
+      blogs: sortBlogs(
+        state.blogs.map((b) => (b.id === returnedBlog.id ? returnedBlog : b))
+      ),
+    }));
+    return returnedBlog;
+  },
+  removeBlog: async (id) => {
+    await blogService.remove(id);
+    set((state) => ({ blogs: state.blogs.filter((b) => b.id !== id) }));
+  },
 }));
 
 export default useBlogStore;
