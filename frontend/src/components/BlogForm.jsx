@@ -2,6 +2,7 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import useNotificationStore from '../stores/notificationStore';
 import useBlogStore from '../stores/blogStore.js';
+import useField from '../hooks/useField';
 
 const FormContainer = styled.div`
   background: white;
@@ -71,9 +72,9 @@ const Button = styled.button`
 `;
 
 const BlogForm = () => {
-  const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState('');
-  const [url, setUrl] = useState('');
+  const title = useField('text');
+  const author = useField('text');
+  const url = useField('text');
   const createBlog = useBlogStore((state) => state.createBlog);
   const setNotification = useNotificationStore(
     (state) => state.setNotification
@@ -82,11 +83,19 @@ const BlogForm = () => {
   const addBlog = async (event) => {
     event.preventDefault();
     try {
-      await createBlog({ title, author, url });
-      setTitle('');
-      setAuthor('');
-      setUrl('');
-      setNotification(`a new blog '${title}' by ${author} added`, 'success', 5);
+      await createBlog({
+        title: title.value,
+        author: author.value,
+        url: url.value,
+      });
+      title.reset();
+      author.reset();
+      url.reset();
+      setNotification(
+        `a new blog '${title.value}' by ${author.value} added`,
+        'success',
+        5
+      );
     } catch (error) {
       setNotification('failed to create blog', 'error', 5);
     }
@@ -98,32 +107,22 @@ const BlogForm = () => {
         <FormGroup>
           <Label>title</Label>
           <Input
-            type="text"
-            value={title}
+            {...title.inputProps}
             name="Title"
-            onChange={({ target }) => setTitle(target.value)}
             placeholder="Enter blog title"
           />
         </FormGroup>
         <FormGroup>
           <Label>author</Label>
           <Input
-            type="text"
-            value={author}
+            {...author.inputProps}
             name="Author"
-            onChange={({ target }) => setAuthor(target.value)}
             placeholder="Enter author name"
           />
         </FormGroup>
         <FormGroup>
           <Label>url</Label>
-          <Input
-            type="text"
-            value={url}
-            name="Url"
-            onChange={({ target }) => setUrl(target.value)}
-            placeholder="Enter blog URL"
-          />
+          <Input {...url.inputProps} name="Url" placeholder="Enter blog URL" />
         </FormGroup>
         <Button type="submit">create</Button>
       </form>

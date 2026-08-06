@@ -1,34 +1,32 @@
-const LoginForm = ({
-  username,
-  password,
-  onUsernameChange,
-  onPasswordChange,
-  onLogin,
-}) => (
-  <div>
-    <h2>Log in to application</h2>
-    <form onSubmit={onLogin}>
-      <div>
-        username
-        <input
-          type="text"
-          value={username}
-          name="Username"
-          onChange={onUsernameChange}
-        />
-      </div>
-      <div>
-        password
-        <input
-          type="password"
-          value={password}
-          name="Password"
-          onChange={onPasswordChange}
-        />
-      </div>
-      <button type="submit">login</button>
-    </form>
-  </div>
-);
+import useField from '../hooks/useField';
+
+const LoginForm = ({ onLogin }) => {
+  const username = useField('text');
+  const password = useField('password');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onLogin(username.value, password.value);
+    username.reset();
+    password.reset();
+  };
+
+  return (
+    <div>
+      <h2>Log in to application</h2>
+      <form onSubmit={handleSubmit}>
+        <div>
+          username
+          <input {...username.inputProps} name="Username" />
+        </div>
+        <div>
+          password
+          <input {...password.inputProps} name="Password" />
+        </div>
+        <button type="submit">login</button>
+      </form>
+    </div>
+  );
+};
 
 export default LoginForm;

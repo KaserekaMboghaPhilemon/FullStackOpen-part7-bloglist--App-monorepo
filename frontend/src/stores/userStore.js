@@ -1,37 +1,35 @@
 import { create } from 'zustand';
 import loginService from '../services/login';
 import blogService from '../services/blogs';
-
-const STORAGE_KEY = 'loggedBlogAppUser';
+import { getUser, saveUser, removeUser } from '../services/persistentUser';
 
 const useUserStore = create((set) => ({
   user: null,
   setUser: (user) => {
     if (user) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+      saveUser(user);
       blogService.setToken(user.token);
     } else {
-      localStorage.removeItem(STORAGE_KEY);
+      removeUser();
       blogService.setToken(null);
     }
     set({ user });
   },
   login: async (username, password) => {
     const user = await loginService.login({ username, password });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+    saveUser(user);
     blogService.setToken(user.token);
     set({ user });
     return user;
   },
   logout: () => {
-    localStorage.removeItem(STORAGE_KEY);
+    removeUser();
     blogService.setToken(null);
     set({ user: null });
   },
   initializeUser: () => {
-    const loggedUserJSON = localStorage.getItem(STORAGE_KEY);
-    if (loggedUserJSON) {
-      const user = JSON.parse(loggedUserJSON);
+    const user = getUser();
+    if (user) {
       blogService.setToken(user.token);
       set({ user });
       return user;

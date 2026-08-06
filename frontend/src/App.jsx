@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -11,7 +11,6 @@ import BlogList from './components/BlogList';
 import LoginForm from './components/LoginForm';
 import UserList from './components/UserList';
 import UserView from './components/UserView';
-import blogService from './services/blogs';
 import useNotificationStore from './stores/notificationStore';
 import useBlogStore from './stores/blogStore.js';
 import useUserStore from './stores/userStore';
@@ -53,8 +52,6 @@ const Home = ({ user, blogs, handleLogout }) => {
 };
 
 const App = () => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
   const setNotification = useNotificationStore(
     (state) => state.setNotification
   );
@@ -88,16 +85,14 @@ const App = () => {
     fetchBlogs();
   }, [user, setNotification, initializeBlogs]);
 
-  const handleLogin = async (event) => {
-    event.preventDefault();
-
+  const handleLogin = async (username, password) => {
     try {
       const user = await login(username, password);
-      setUsername('');
-      setPassword('');
       setNotification(`Welcome ${user.name}`, 'success', 5);
+      return user;
     } catch (error) {
       setNotification('Wrong username or password', 'error', 5);
+      throw error;
     }
   };
 
@@ -149,13 +144,7 @@ const App = () => {
                 user ? (
                   <Home user={user} blogs={blogs} handleLogout={handleLogout} />
                 ) : (
-                  <LoginForm
-                    username={username}
-                    password={password}
-                    onUsernameChange={(e) => setUsername(e.target.value)}
-                    onPasswordChange={(e) => setPassword(e.target.value)}
-                    onLogin={handleLogin}
-                  />
+                  <LoginForm onLogin={handleLogin} />
                 )
               }
             />
