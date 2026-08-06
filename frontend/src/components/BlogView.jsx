@@ -210,8 +210,12 @@ function BlogView({
             if (!trimmedComment) {
               return;
             }
-            await onAddComment(blog, trimmedComment);
-            setComment('');
+            try {
+              await onAddComment(blog, trimmedComment);
+              setComment('');
+            } catch (error) {
+              console.error('Failed to add comment', error);
+            }
           }}
           style={{
             display: 'grid',
