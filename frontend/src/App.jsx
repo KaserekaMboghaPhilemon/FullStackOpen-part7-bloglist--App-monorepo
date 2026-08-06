@@ -12,9 +12,9 @@ import LoginForm from './components/LoginForm';
 import UserList from './components/UserList';
 import UserView from './components/UserView';
 import blogService from './services/blogs';
-import loginService from './services/login';
 import useNotificationStore from './stores/notificationStore';
 import useBlogStore from './stores/blogStore.js';
+import useUserStore from './stores/userStore';
 
 const BlogDetail = ({ blogs, user, handleLike, handleDelete }) => {
   const { id } = useParams();
@@ -53,7 +53,6 @@ const Home = ({ user, blogs, handleLogout }) => {
 };
 
 const App = () => {
-  const [user, setUser] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const setNotification = useNotificationStore(
@@ -64,15 +63,14 @@ const App = () => {
   const initializeBlogs = useBlogStore((state) => state.initializeBlogs);
   const updateBlog = useBlogStore((state) => state.updateBlog);
   const removeBlog = useBlogStore((state) => state.removeBlog);
+  const user = useUserStore((state) => state.user);
+  const login = useUserStore((state) => state.login);
+  const logout = useUserStore((state) => state.logout);
+  const initializeUser = useUserStore((state) => state.initializeUser);
 
   useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loggedBlogAppUser');
-    if (loggedUserJSON) {
-      const user = JSON.parse(loggedUserJSON);
-      setUser(user);
-      blogService.setToken(user.token);
-    }
-  }, []);
+    initializeUser();
+  }, [initializeUser]);
 
   useEffect(() => {
     if (!user) {
@@ -94,10 +92,7 @@ const App = () => {
     event.preventDefault();
 
     try {
-      const user = await loginService.login({ username, password });
-      window.localStorage.setItem('loggedBlogAppUser', JSON.stringify(user));
-      blogService.setToken(user.token);
-      setUser(user);
+      const user = await login(username, password);
       setUsername('');
       setPassword('');
       setNotification(`Welcome ${user.name}`, 'success', 5);
@@ -107,9 +102,7 @@ const App = () => {
   };
 
   const handleLogout = () => {
-    window.localStorage.removeItem('loggedBlogAppUser');
-    setUser(null);
-    blogService.setToken(null);
+    logout();
   };
 
   const handleLike = async (blog) => {
