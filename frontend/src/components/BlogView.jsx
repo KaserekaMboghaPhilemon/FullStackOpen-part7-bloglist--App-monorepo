@@ -188,6 +188,23 @@ function BlogView({ blog, user, onLike, onDelete }) {
       <AuthorSection>
         Added by {blog.user?.name || blog.user?.username}
       </AuthorSection>
+
+      <div style={{ marginTop: '26px' }}>
+        <h3 id="comments" style={{ marginBottom: '14px', color: '#1d4ed8' }}>
+          comments
+        </h3>
+        {blog.comments && blog.comments.length > 0 ? (
+          <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+            {blog.comments.map((comment, index) => (
+              <li key={comment.id || index} style={{ marginBottom: '10px' }}>
+                {comment.comment || comment}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style={{ margin: 0 }}>No comments yet</p>
+        )}
+      </div>
     </BlogContainer>
   );
 }
