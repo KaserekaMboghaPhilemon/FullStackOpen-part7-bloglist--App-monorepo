@@ -47,6 +47,29 @@ blogsRouter.put("/:id", async (req, res, next) => {
   }
 });
 
+blogsRouter.post("/:id/comments", async (req, res, next) => {
+  try {
+    const { comment } = req.body;
+    const updatedBlog = await Blog.findByIdAndUpdate(
+      req.params.id,
+      { $push: { comments: comment } },
+      {
+        new: true,
+        runValidators: true,
+        context: "query",
+      },
+    ).populate("user", { username: 1, name: 1 });
+
+    if (updatedBlog) {
+      res.status(201).json(updatedBlog);
+    } else {
+      res.status(404).end();
+    }
+  } catch (error) {
+    next(error);
+  }
+});
+
 blogsRouter.delete("/:id", async (req, res, next) => {
   try {
     await Blog.findByIdAndRemove(req.params.id);

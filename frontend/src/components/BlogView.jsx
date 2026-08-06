@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import styled from 'styled-components';
 
 const BlogContainer = styled.div`
@@ -138,7 +139,15 @@ const ActionButton = styled.button`
   `}
 `;
 
-function BlogView({ blog, user, onLike, onDelete }) {
+function BlogView({
+  blog,
+  user,
+  onLike,
+  onDelete,
+  onAddComment = () => Promise.resolve(),
+}) {
+  const [comment, setComment] = useState('');
+
   if (!blog) {
     return <BlogContainer>Blog not found</BlogContainer>;
   }
@@ -193,6 +202,42 @@ function BlogView({ blog, user, onLike, onDelete }) {
         <h3 id="comments" style={{ marginBottom: '14px', color: '#1d4ed8' }}>
           comments
         </h3>
+
+        <form
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const trimmedComment = comment.trim();
+            if (!trimmedComment) {
+              return;
+            }
+            await onAddComment(blog, trimmedComment);
+            setComment('');
+          }}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr auto',
+            gap: '12px',
+            marginBottom: '20px',
+          }}
+        >
+          <input
+            id="comment"
+            name="comment"
+            value={comment}
+            onChange={(event) => setComment(event.target.value)}
+            placeholder="Add a comment"
+            aria-label="Add a comment"
+            style={{
+              minWidth: 0,
+              padding: '12px 14px',
+              borderRadius: '12px',
+              border: '1px solid rgba(148, 163, 184, 0.35)',
+              outline: 'none',
+            }}
+          />
+          <ActionButton type="submit">add comment</ActionButton>
+        </form>
+
         {blog.comments && blog.comments.length > 0 ? (
           <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
             {blog.comments.map((comment, index) => (

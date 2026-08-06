@@ -145,4 +145,30 @@ describe('<BlogView />', () => {
     expect(link).toHaveAttribute('href', blog.url);
     expect(link).toHaveAttribute('target', '_blank');
   });
+
+  test('submits a comment and clears the input field', async () => {
+    const mockOnAddComment = vi.fn().mockResolvedValue({
+      ...blog,
+      comments: [{ id: 'c1', comment: 'Nice post!' }],
+    });
+    const user = userEvent.setup();
+
+    render(
+      <BlogView
+        blog={blog}
+        user={{ id: 'user2', name: 'Jane Smith', username: 'janesmith' }}
+        onLike={vi.fn()}
+        onDelete={vi.fn()}
+        onAddComment={mockOnAddComment}
+      />
+    );
+
+    const input = screen.getByRole('textbox', { name: /add a comment/i });
+    await user.type(input, 'Nice post!');
+    await user.click(screen.getByRole('button', { name: /add comment/i }));
+
+    expect(mockOnAddComment).toHaveBeenCalledTimes(1);
+    expect(mockOnAddComment).toHaveBeenCalledWith(blog, 'Nice post!');
+    expect(input).toHaveValue('');
+  });
 });

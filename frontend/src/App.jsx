@@ -16,7 +16,13 @@ import useNotificationStore from './stores/notificationStore';
 import useBlogStore from './stores/blogStore.js';
 import useUserStore from './stores/userStore';
 
-const BlogDetail = ({ blogs, user, handleLike, handleDelete }) => {
+const BlogDetail = ({
+  blogs,
+  user,
+  handleLike,
+  handleDelete,
+  handleAddComment,
+}) => {
   const { id } = useParams();
   const blog = blogs.find((b) => b.id === id);
   return (
@@ -25,6 +31,7 @@ const BlogDetail = ({ blogs, user, handleLike, handleDelete }) => {
       user={user}
       onLike={handleLike}
       onDelete={handleDelete}
+      onAddComment={handleAddComment}
     />
   );
 };
@@ -60,6 +67,7 @@ const App = () => {
   const blogs = useBlogStore((state) => state.blogs);
   const initializeBlogs = useBlogStore((state) => state.initializeBlogs);
   const updateBlog = useBlogStore((state) => state.updateBlog);
+  const addComment = useBlogStore((state) => state.addComment);
   const removeBlog = useBlogStore((state) => state.removeBlog);
   const user = useUserStore((state) => state.user);
   const login = useUserStore((state) => state.login);
@@ -128,6 +136,17 @@ const App = () => {
     }
   };
 
+  const handleAddComment = async (blog, comment) => {
+    try {
+      const updatedBlog = await addComment(blog.id, comment);
+      setNotification(`Comment added to '${updatedBlog.title}'`, 'success', 5);
+      return updatedBlog;
+    } catch (error) {
+      setNotification('Failed to add comment', 'error', 5);
+      throw error;
+    }
+  };
+
   const handleDelete = async (blog) => {
     const confirmed = window.confirm(
       `Remove blog '${blog.title}' by ${blog.author}?`
@@ -172,6 +191,7 @@ const App = () => {
                   user={user}
                   handleLike={handleLike}
                   handleDelete={handleDelete}
+                  handleAddComment={handleAddComment}
                 />
               }
             />

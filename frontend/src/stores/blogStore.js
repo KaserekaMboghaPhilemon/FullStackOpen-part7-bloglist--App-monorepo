@@ -27,6 +27,15 @@ const useBlogStore = create((set) => ({
     }));
     return returnedBlog;
   },
+  addComment: async (id, comment) => {
+    const returnedBlog = await blogService.addComment(id, comment);
+    set((state) => ({
+      blogs: sortBlogs(
+        state.blogs.map((b) => (b.id === returnedBlog.id ? returnedBlog : b))
+      ),
+    }));
+    return returnedBlog;
+  },
   removeBlog: async (id) => {
     await blogService.remove(id);
     set((state) => ({ blogs: state.blogs.filter((b) => b.id !== id) }));
