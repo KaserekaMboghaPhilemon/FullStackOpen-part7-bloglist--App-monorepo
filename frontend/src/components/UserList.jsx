@@ -25,20 +25,24 @@ const UserList = () => {
   }
 
   return (
-    <div>
+    <div className="users-view">
       <h2>Users</h2>
-      <table>
+      <table className="users-table">
         <thead>
           <tr>
-            <th>User</th>
+            <th>Name</th>
+            <th>Username</th>
             <th>Blogs created</th>
           </tr>
         </thead>
         <tbody>
           {users.map((user) => (
             <tr key={user.id}>
-              <td>{user.name}</td>
-              <td>{user.blogs.length}</td>
+              <td>
+                <Link to={`/users/${user.id}`}>{user.name}</Link>
+              </td>
+              <td>{user.username}</td>
+              <td>{user.blogs ? user.blogs.length : 0}</td>
             </tr>
           ))}
         </tbody>
