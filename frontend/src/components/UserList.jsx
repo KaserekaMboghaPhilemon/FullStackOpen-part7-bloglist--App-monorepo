@@ -25,29 +25,33 @@ const UserList = () => {
   }
 
   return (
-    <div className="user-list-container">
-      <h2>Users</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Username</th>
-            <th>Blogs created</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
-            <tr key={user.id}>
-              <td>
-                <Link to={`/users/${user.id}`}>{user.name}</Link>
-              </td>
-              <td>{user.username}</td>
-              <td>{user.blogs ? user.blogs.length : 0}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <section className="page-container">
+      <div className="card-shell card-content">
+        <h2 className="card-title">Users</h2>
+        <div className="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Blogs created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.map((user) => (
+                <tr key={user.id}>
+                  <td>
+                    <Link to={`/users/${user.id}`}>{user.name}</Link>
+                  </td>
+                  <td>{user.username}</td>
+                  <td>{user.blogs ? user.blogs.length : 0}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   );
 };
 

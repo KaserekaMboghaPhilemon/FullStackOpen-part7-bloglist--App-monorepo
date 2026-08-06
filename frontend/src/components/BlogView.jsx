@@ -198,8 +198,8 @@ function BlogView({
         Added by {blog.user?.name || blog.user?.username}
       </AuthorSection>
 
-      <div style={{ marginTop: '26px' }}>
-        <h3 id="comments" style={{ marginBottom: '14px', color: '#1d4ed8' }}>
+      <div className="comment-section">
+        <h3 id="comments" className="comment-title">
           comments
         </h3>
 
@@ -217,12 +217,7 @@ function BlogView({
               console.error('Failed to add comment', error);
             }
           }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr auto',
-            gap: '12px',
-            marginBottom: '20px',
-          }}
+          className="comment-form"
         >
           <input
             id="comment"
@@ -231,27 +226,19 @@ function BlogView({
             onChange={(event) => setComment(event.target.value)}
             placeholder="Add a comment"
             aria-label="Add a comment"
-            style={{
-              minWidth: 0,
-              padding: '12px 14px',
-              borderRadius: '12px',
-              border: '1px solid rgba(148, 163, 184, 0.35)',
-              outline: 'none',
-            }}
+            className="comment-input"
           />
           <ActionButton type="submit">add comment</ActionButton>
         </form>
 
         {blog.comments && blog.comments.length > 0 ? (
-          <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+          <ul className="comments-list">
             {blog.comments.map((comment, index) => (
-              <li key={comment.id || index} style={{ marginBottom: '10px' }}>
-                {comment.comment || comment}
-              </li>
+              <li key={comment.id || index}>{comment.comment || comment}</li>
             ))}
           </ul>
         ) : (
-          <p style={{ margin: 0 }}>No comments yet</p>
+          <p>No comments yet</p>
         )}
       </div>
     </BlogContainer>

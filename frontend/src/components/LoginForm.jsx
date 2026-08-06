@@ -12,18 +12,34 @@ const LoginForm = ({ onLogin }) => {
   };
 
   return (
-    <div>
-      <h2>Log in to application</h2>
+    <div className="auth-card">
+      <h2 className="auth-heading">Log in to application</h2>
       <form onSubmit={handleSubmit}>
-        <div>
-          username
-          <input {...username.inputProps} name="Username" />
+        <div className="form-group">
+          <label className="form-label" htmlFor="username">
+            username
+          </label>
+          <input
+            {...username.inputProps}
+            id="username"
+            className="login-input"
+            name="Username"
+          />
         </div>
-        <div>
-          password
-          <input {...password.inputProps} name="Password" />
+        <div className="form-group">
+          <label className="form-label" htmlFor="password">
+            password
+          </label>
+          <input
+            {...password.inputProps}
+            id="password"
+            className="login-input"
+            name="Password"
+          />
         </div>
-        <button type="submit">login</button>
+        <button type="submit" className="login-button">
+          login
+        </button>
       </form>
     </div>
   );

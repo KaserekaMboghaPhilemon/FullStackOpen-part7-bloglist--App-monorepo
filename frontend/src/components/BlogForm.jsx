@@ -5,11 +5,11 @@ import useBlogStore from '../stores/blogStore.js';
 import useField from '../hooks/useField';
 
 const FormContainer = styled.div`
-  background: white;
+  background: var(--color-surface);
   padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  max-width: 560px;
   margin: 0 auto;
 `;
 
@@ -82,17 +82,21 @@ const BlogForm = () => {
 
   const addBlog = async (event) => {
     event.preventDefault();
+    const titleValue = title.value;
+    const authorValue = author.value;
+    const urlValue = url.value;
+
     try {
       await createBlog({
-        title: title.value,
-        author: author.value,
-        url: url.value,
+        title: titleValue,
+        author: authorValue,
+        url: urlValue,
       });
       title.reset();
       author.reset();
       url.reset();
       setNotification(
-        `a new blog '${title.value}' by ${author.value} added`,
+        `a new blog '${titleValue}' by ${authorValue} added`,
         'success',
         5
       );

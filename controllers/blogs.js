@@ -50,21 +50,20 @@ blogsRouter.put("/:id", async (req, res, next) => {
 blogsRouter.post("/:id/comments", async (req, res, next) => {
   try {
     const { comment } = req.body;
-    const updatedBlog = await Blog.findByIdAndUpdate(
-      req.params.id,
-      { $push: { comments: comment } },
-      {
-        new: true,
-        runValidators: true,
-        context: "query",
-      },
-    ).populate("user", { username: 1, name: 1 });
-
-    if (updatedBlog) {
-      res.status(201).json(updatedBlog);
-    } else {
-      res.status(404).end();
+    if (!comment || comment.trim() === "") {
+      return res.status(400).json({ error: "comment cannot be empty" });
     }
+
+    const blog = await Blog.findById(req.params.id);
+    if (!blog) {
+      return res.status(404).json({ error: "blog not found" });
+    }
+
+    blog.comments = blog.comments ? blog.comments.concat(comment) : [comment];
+    const savedBlog = await blog.save();
+    await savedBlog.populate("user", { username: 1, name: 1 });
+
+    res.status(201).json(savedBlog);
   } catch (error) {
     next(error);
   }

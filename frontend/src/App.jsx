@@ -43,9 +43,13 @@ const Home = ({ user, blogs, handleLogout }) => {
 
   return (
     <div>
-      <div style={{ marginBottom: '20px' }}>
-        <strong>{user.name}</strong> logged in{' '}
-        <button type="button" onClick={handleLogout}>
+      <div className="logout-row">
+        <strong>{user.name}</strong> logged in
+        <button
+          type="button"
+          className="button-secondary"
+          onClick={handleLogout}
+        >
           logout
         </button>
       </div>
@@ -166,10 +170,10 @@ const App = () => {
   };
 
   return (
-    <div>
+    <div className="app-shell">
       <NavBar />
 
-      <main style={{ padding: '20px' }}>
+      <main className="page-container">
         <Notification />
         <ErrorBoundary>
           <Routes>
@@ -179,7 +183,9 @@ const App = () => {
                 user ? (
                   <Home user={user} blogs={blogs} handleLogout={handleLogout} />
                 ) : (
-                  <LoginForm onLogin={handleLogin} />
+                  <div className="auth-page">
+                    <LoginForm onLogin={handleLogin} />
+                  </div>
                 )
               }
             />
